@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe - Principios de Transmisión de Datos</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        /* Estilos de la portada */
+        #portada {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .universidad {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: left;
+        }
+        
+        .alumno {
+            position: absolute;
+            top: 60px;
+            left: 20px;
+            font-size: 1rem;
+            text-align: left;
+        }
+        
+        .fecha {
+            position: absolute;
+            top: 100px;
+            left: 20px;
+            font-size: 1rem;
+            text-align: left;
+        }
+        
+        #portada h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        #portada p {
+            font-size: 1.2rem;
+            max-width: 700px;
+        }
+        
+        .btn-ir-indice {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-ir-indice:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Estilos del índice */
+        #indice {
+            background-color: white;
+            padding: 40px 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        #indice h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+        
+        .indice-lista {
+            list-style-type: none;
+        }
+        
+        .indice-item {
+            margin-bottom: 10px;
+        }
+        
+        .indice-item a {
+            display: block;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border-left: 4px solid #3498db;
+            font-weight: bold;
+        }
+        
+        .indice-item a:hover {
+            background-color: #3498db;
+            color: white;
+            padding-left: 20px;
+        }
+        
+        .subindice {
+            list-style-type: none;
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+        
+        .subindice a {
+            border-left-color: #e74c3c;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        /* Estilos de las secciones de contenido */
+        .seccion {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+        
+        .seccion h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .seccion h3 {
+            color: #e74c3c;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .btn-volver-indice {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 15px;
+            background-color: #2c3e50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-volver-indice:hover {
+            background-color: #1a252f;
+        }
+        
+        /* Estilos para tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Estilos para listas */
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* Estilos para diagramas */
+        .diagrama {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .capas {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .capa {
+            width: 80%;
+            padding: 15px;
+            margin: 5px 0;
+            background-color: #3498db;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .universidad, .alumno, .fecha {
+                position: relative;
+                top: auto;
+                left: auto;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            
+            #portada h1 {
+                font-size: 2.2rem;
+            }
+            
+            .seccion {
+                padding: 20px;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .capa {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Portada -->
+    <section id="portada">
+        <div class="universidad">UNIVERSIDAD NACIONAL EXPERIMENTAL DE LAS FUERZAS ARMADAS</div>
+        <div class="alumno"><strong>Alumno:</strong> Luis Lara <strong>C.I:</strong> 30.296.161</div>
+        <div class="fecha"><strong>Fecha:</strong> Viernes, 17 de octubre de 2025</div>
+        
+        <div class="container">
+            <h1>PRINCIPIOS DE TRANSMISIÓN DE DATOS</h1>
+            <p>Informe académico sobre los fundamentos teóricos y técnicos de la transmisión de datos en sistemas de comunicación</p>
+            <a href="#indice" class="btn-ir-indice">Ver Índice</a>
+        </div>
+    </section>
+
+    <!-- Índice -->
+    <section id="indice">
+        <div class="container">
+            <h2>ÍNDICE</h2>
+            <ul class="indice-lista">
+                <li class="indice-item">
+                    <a href="#introduccion">1. INTRODUCCIÓN A LA TRANSMISIÓN DE DATOS</a>
+                </li>
+                <li class="indice-item">
+                    <a href="#conceptos-fundamentales">2. CONCEPTOS FUNDAMENTALES</a>
+                    <ul class="subindice">
+                        <li><a href="#definicion-transmision">2.1. Definición de Transmisión de Datos</a></li>
+                        <li><a href="#elementos-sistema">2.2. Elementos de un Sistema de Transmisión</a></li>
+                        <li><a href="#caracteristicas-señales">2.3. Características de las Señales</a></li>
+                    </ul>
+                </li>
+                <li class="indice-item">
+                    <a href="#medios-transmision">3. MEDIOS DE TRANSMISIÓN</a>
+                    <ul class="subindice">
+                        <li><a href="#medios-guiados">3.1. Medios Guiados</a></li>
+                        <li><a href="#medios-no-guiados">3.2. Medios No Guiados</a></li>
+                        <li><a href="#comparativa-medios">3.3. Comparativa de Medios</a></li>
+                    </ul>
+                </li>
+                <li class="indice-item">
+                    <a href="#tecnicas-transmision">4. TÉCNICAS DE TRANSMISIÓN</a>
+                    <ul class="subindice">
+                        <li><a href="#transmision-serial-paralela">4.1. Transmisión Serial vs. Paralela</a></li>
+                        <li><a href="#transmision-sincrona-asincrona">4.2. Transmisión Síncrona vs. Asíncrona</a></li>
+                        <li><a href="#modulacion">4.3. Técnicas de Modulación</a></li>
+                    </ul>
+                </li>
+                <li class="indice-item">
+                    <a href="#protocolos-comunicacion">5. PROTOCOLOS DE COMUNICACIÓN</a>
+                </li>
+                <li class="indice-item">
+                    <a href="#conclusiones">6. CONCLUSIONES</a>
+                </li>
+                <li class="indice-item">
+                    <a href="#referencias">7. REFERENCIAS BIBLIOGRÁFICAS</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Secciones de contenido -->
+    <div class="container">
+        <!-- Introducción -->
+        <section id="introduccion" class="seccion">
+            <h2>1. INTRODUCCIÓN A LA TRANSMISIÓN DE DATOS</h2>
+            <p>La transmisión de datos constituye la base fundamental de las comunicaciones modernas, permitiendo el intercambio de información entre dispositivos electrónicos a través de diversos medios y protocolos. Desde las primeras formas de comunicación telegráfica hasta las redes de alta velocidad actuales, los principios de transmisión han evolucionado para satisfacer las crecientes demandas de ancho de banda y confiabilidad.</p>
+            
+            <p>El desarrollo de la transmisión de datos se remonta al siglo XIX con la invención del telégrafo, que permitió por primera vez la comunicación instantánea a larga distancia. A lo largo del siglo XX, avances como la modulación de frecuencia, la multiplexación y la digitalización revolucionaron las capacidades de transmisión, sentando las bases para Internet y las comunicaciones globales.</p>
+            
+            <p>En la actualidad, los principios de transmisión de datos son esenciales para comprender y diseñar sistemas de comunicación que van desde redes locales hasta infraestructuras globales, incluyendo tecnologías emergentes como 5G, IoT (Internet de las Cosas) y comunicaciones cuánticas.</p>
+            
+            <a href="#indice" class="btn-volver-indice">Volver al Índice</a>
+        </section>
+
+        <!-- Conceptos fundamentales -->
+        <section id="conceptos-fundamentales" class="seccion">
+            <h2>2. CONCEPTOS FUNDAMENTALES</h2>
+            <p>La comprensión de la transmisión de datos requiere el dominio de conceptos básicos que definen cómo la información se codifica, transmite y decodifica a través de diferentes medios.</p>
+            
+            <h3 id="definicion-transmision">2.1. Definición de Transmisión de Datos</h3>
+            <p>La transmisión de datos se define como el proceso de transferir información entre dos o más puntos utilizando señales electromagnéticas que se propagan a través de un medio físico o inalámbrico. Este proceso implica tres etapas fundamentales:</p>
+            
+            <ul>
+                <li><strong>Codificación:</strong> Conversión de la información en señales adecuadas para la transmisión</li>
+                <li><strong>Transmisión:</strong> Propagación de las señales a través del medio</li>
+                <li><strong>Decodificación:</strong> Reconversión de las señales recibidas en información útil</li>
+            </ul>
+            
+            <h3 id="elementos-sistema">2.2. Elementos de un Sistema de Transmisión</h3>
+            <p>Todo sistema de transmisión de datos está compuesto por los siguientes elementos esenciales:</p>
+            
+            <table>
+                <tr>
+                    <th>Elemento</th>
+                    <th>Función</th>
+                    <th>Ejemplos</th>
+                </tr>
+                <tr>
+                    <td>Fuente</td>
+                    <td>Genera los datos a transmitir</td>
+                    <td>Computadora, sensor, teléfono</td>
+                </tr>
+                <tr>
+                    <td>Transmisor</td>
+                    <td>Convierte y adapta los datos para su transmisión</td>
+                    <td>Módem, tarjeta de red, codificador</td>
+                </tr>
+                <tr>
+                    <td>Medio de transmisión</td>
+                    <td>Conducto físico o canal por donde viajan las señales</td>
+                    <td>Cable UTP, fibra óptica, aire</td>
+                </tr>
+                <tr>
+                    <td>Receptor</td>
+                    <td>Captura y convierte las señales recibidas</td>
+                    <td>Módem, tarjeta de red, decodificador</td>
+                </tr>
+                <tr>
+                    <td>Destino</td>
+                    <td>Recibe y procesa los datos transmitidos</td>
+                    <td>Computadora, servidor, pantalla</td>
+                </tr>
+            </table>
+            
+            <h3 id="caracteristicas-señales">2.3. Características de las Señales</h3>
+            <p>Las señales utilizadas en transmisión de datos pueden ser analógicas o digitales, cada una con características específicas:</p>
+            
+            <table>
+                <tr>
+                    <th>Característica</th>
+                    <th>Señal Analógica</th>
+                    <th>Señal Digital</th>
+                </tr>
+                <tr>
+                    <td>Naturaleza</td>
+                    <td>Continua y variable en el tiempo</td>
+                    <td>Discreta con valores definidos</td>
+                </tr>
+                <tr>
+                    <td>Representación</td>
+                    <td>Onda electromagnética</td>
+                    <td>Secuencia de bits (0s y 1s)</td>
+                </tr>
+                <tr>
+                    <td>Susceptibilidad al ruido</td>
+                    <td>Alta - la distorsión afecta directamente</td>
+                    <td>Baja - solo afecta si supera umbrales</td>
+                </tr>
+                <tr>
+                    <td>Calidad en largas distancias</td>
+                    <td>Se degrada progresivamente</td>
+                    <td>Se mantiene con regeneración</td>
+                </tr>
+                <tr>
+                    <td>Ejemplos</td>
+                    <td>Voz humana, señales de radio AM/FM</td>
+                    <td>Datos de computadora, comunicación Ethernet</td>
+                </tr>
+            </table>
+            
+            <a href="#indice" class="btn-volver-indice">Volver al Índice</a>
+        </section>
+
+        <!-- Medios de transmisión -->
+        <section id="medios-transmision" class="seccion">
+            <h2>3. MEDIOS DE TRANSMISIÓN</h2>
+            <p>Los medios de transmisión son los caminos físicos que permiten la propagación de las señales entre el transmisor y el receptor. Se clasifican en dos categorías principales: medios guiados y no guiados.</p>
+            
+            <h3 id="medios-guiados">3.1. Medios Guiados</h3>
+            <p>Los medios guiados proporcionan un conducto físico desde un dispositivo a otro. Las señales se concentran y dirigen a lo largo de una ruta física definida.</p>
+            
+            <table>
+                <tr>
+                    <th>Medio</th>
+                    <th>Descripción</th>
+                    <th>Ventajas</th>
+                    <th>Desventajas</th>
+                    <th>Aplicaciones</th>
+                </tr>
+                <tr>
+                    <td>Par Trenzado</td>
+                    <td>Pares de cables de cobre aislados y entrelazados</td>
+                    <td>Bajo costo, fácil instalación</td>
+                    <td>Susceptible a interferencias, limitado ancho de banda</td>
+                    <td>Telefonía, redes Ethernet</td>
+                </tr>
+                <tr>
+                    <td>Cable Coaxial</td>
+                    <td>Conductor central rodeado por malla conductora</td>
+                    <td>Mayor ancho de banda, mejor inmunidad al ruido</td>
+                    <td>Más costoso, difícil instalación</td>
+                    <td>Televisión por cable, redes LAN</td>
+                </tr>
+                <tr>
+                    <td>Fibra Óptica</td>
+                    <td>Filamento de vidrio que transmite luz</td>
+                    <td>Enorme ancho de banda, inmunidad electromagnética</td>
+                    <td>Costo elevado, instalación especializada</td>
+                    <td>Backbones de red, telecomunicaciones de larga distancia</td>
+                </tr>
+            </table>
+            
+            <h3 id="medios-no-guiados">3.2. Medios No Guiados</h3>
+            <p>Los medios no guiados transportan señales electromagnéticas sin un conductor físico, utilizando el aire o el vacío como medio de propagación.</p>
+            
+            <table>
+                <tr>
+                    <th>Medio</th>
+                    <th>Descripción</th>
+                    <th>Frecuencias</th>
+                    <th>Aplicaciones</th>
+                </tr>
+                <tr>
+                    <td>Ondas de Radio</td>
+                    <td>Se propagan en todas las direcciones</td>
+                    <td>3 kHz - 1 GHz</td>
+                    <td>Radio AM/FM, televisión, Wi-Fi</td>
+                </tr>
+                <tr>
+                    <td>Microondas</td>
+                    <td>Propagación direccional en línea recta</td>
+                    <td>1 GHz - 300 GHz</td>
+                    <td>Comunicaciones punto a punto, satélites</td>
+                </tr>
+                <tr>
+                    <td>Infrarrojos</td>
+                    <td>Señales de luz no visibles de corto alcance</td>
+                    <td>300 GHz - 400 THz</td>
+                    <td>Control remoto, comunicación entre dispositivos</td>
+                </tr>
+            </table>
+            
+            <h3 id="comparativa-medios">3.3. Comparativa de Medios</h3>
+            <p>Cada medio de transmisión ofrece diferentes características en términos de ancho de banda, alcance, costo y aplicaciones:</p>
+            
+            <table>
+                <tr>
+                    <th>Medio</th>
+                    <th>Ancho de Banda</th>
+                    <th>Alcance Máximo</th>
+                    <th>Inmunidad al Ruido</th>
+                    <th>Costo Relativo</th>
+                </tr>
+                <tr>
+                    <td>Par Trenzado</td>
+                    <td>Hasta 10 Gbps</td>
+                    <td>100 m (sin repetidores)</td>
+                    <td>Baja</td>
+                    <td>Muy Bajo</td>
+                </tr>
+                <tr>
+                    <td>Cable Coaxial</td>
+                    <td>Hasta 1 Gbps</td>
+                    <td>500 m (sin repetidores)</td>
+                    <td>Media</td>
+                    <td>Moderado</td>
+                </tr>
+                <tr>
+                    <td>Fibra Óptica</td>
+                    <td>Hasta 100 Tbps</td>
+                    <td>70 km (sin repetidores)</td>
+                    <td>Muy Alta</td>
+                    <td>Alto</td>
+                </tr>
+                <tr>
+                    <td>Microondas</td>
+                    <td>Hasta 1 Gbps</td>
+                    <td>50 km (visibilidad directa)</td>
+                    <td>Media</td>
+                    <td>Moderado a Alto</td>
+                </tr>
+            </table>
+            
+            <a href="#indice" class="btn-volver-indice">Volver al Índice</a>
+        </section>
+
+        <!-- Técnicas de transmisión -->
+        <section id="tecnicas-transmision" class="seccion">
+            <h2>4. TÉCNICAS DE TRANSMISIÓN</h2>
+            <p>Las técnicas de transmisión definen cómo se organizan y envían los datos a través del medio de comunicación, optimizando la eficiencia, velocidad y confiabilidad.</p>
+            
+            <h3 id="transmision-serial-paralela">4.1. Transmisión Serial vs. Paralela</h3>
+            <p>La transmisión de datos puede realizarse de dos formas fundamentales según cómo se envían los bits que componen la información:</p>
+            
+            <table>
+                <tr>
+                    <th>Característica</th>
+                    <th>Transmisión Serial</th>
+                    <th>Transmisión Paralela</th>
+                </tr>
+                <tr>
+                    <td>Método</td>
+                    <td>Bits enviados uno tras otro por un único canal</td>
+                    <td>Bits enviados simultáneamente por múltiples canales</td>
+                </tr>
+                <tr>
+                    <td>Velocidad</td>
+                    <td>Generalmente más lenta por bit</td>
+                    <td>Potencialmente más rápida</td>
+                </tr>
+                <tr>
+                    <td>Distancia</td>
+                    <td>Adecuada para largas distancias</td>
+                    <td>Limitada a distancias cortas</td>
+                </tr>
+                <tr>
+                    <td>Costo</td>
+                    <td>Menor (menos cables)</td>
+                    <td>Mayor (más cables y conectores)</td>
+                </tr>
+                <tr>
+                    <td>Aplicaciones</td>
+                    <td>Comunicaciones de red, USB, RS-232</td>
+                    <td>Impresoras, buses internos de computadora</td>
+                </tr>
+            </table>
+            
+            <h3 id="transmision-sincrona-asincrona">4.2. Transmisión Síncrona vs. Asíncrona</h3>
+            <p>La sincronización temporal entre transmisor y receptor es crucial para la correcta interpretación de los datos:</p>
+            
+            <table>
+                <tr>
+                    <th>Aspecto</th>
+                    <th>Transmisión Síncrona</th>
+                    <th>Transmisión Asíncrona</th>
+                </tr>
+                <tr>
+                    <td>Sincronización</td>
+                    <td>Reloj común entre transmisor y receptor</td>
+                    <td>Bits de inicio y parada para cada carácter</td>
+                </tr>
+                <tr>
+                    <td>Eficiencia</td>
+                    <td>Alta (menos bits de overhead)</td>
+                    <td>Baja (más bits de overhead)</td>
+                </tr>
+                <tr>
+                    <td>Complejidad</td>
+                    <td>Alta (requiere sincronización precisa)</td>
+                    <td>Baja (más simple de implementar)</td>
+                </tr>
+                <tr>
+                    <td>Velocidad</td>
+                    <td>Alta velocidad</td>
+                    <td>Velocidades moderadas</td>
+                </tr>
+                <tr>
+                    <td>Aplicaciones</td>
+                    <td>Comunicaciones de alta velocidad, redes</td>
+                    <td>Terminales, comunicaciones simples</td>
+                </tr>
+            </table>
+            
+            <h3 id="modulacion">4.3. Técnicas de Modulación</h3>
+            <p>La modulación es el proceso de variar las características de una señal portadora para transportar información. Las principales técnicas incluyen:</p>
+            
+            <table>
+                <tr>
+                    <th>Técnica</th>
+                    <th>Descripción</th>
+                    <th>Ventajas</th>
+                    <th>Aplicaciones</th>
+                </tr>
+                <tr>
+                    <td>AM (Amplitud)</td>
+                    <td>Variación de la amplitud de la portadora</td>
+                    <td>Simple implementación</td>
+                    <td>Radio AM, televisión analógica</td>
+                </tr>
+                <tr>
+                    <td>FM (Frecuencia)</td>
+                    <td>Variación de la frecuencia de la portadora</td>
+                    <td>Mejor inmunidad al ruido</td>
+                    <td>Radio FM, comunicaciones móviles</td>
+                </tr>
+                <tr>
+                    <td>PM (Fase)</td>
+                    <td>Variación de la fase de la portadora</td>
+                    <td>Eficiencia espectral</td>
+                    <td>Modems, comunicaciones digitales</td>
+                </tr>
+                <tr>
+                    <td>QAM (Cuadratura)</td>
+                    <td>Combinación de AM y PM</td>
+                    <td>Alta eficiencia espectral</td>
+                    <td>Modems de banda ancha, Wi-Fi</td>
+                </tr>
+            </table>
+            
+            <div class="diagrama">
+                <h4>Proceso de Modulación Digital</h4>
+                <p>Datos Digitales → Codificación → Modulación → Señal Modulada → Transmisión</p>
+                <p>Señal Recibida → Demodulación → Decodificación → Datos Recuperados</p>
+            </div>
+            
+            <a href="#indice" class="btn-volver-indice">Volver al Índice</a>
+        </section>
+
+        <!-- Protocolos de comunicación -->
+        <section id="protocolos-comunicacion" class="seccion">
+            <h2>5. PROTOCOLOS DE COMUNICACIÓN</h2>
+            <p>Los protocolos de comunicación son conjuntos de reglas y convenciones que gobiernan el intercambio de información entre dispositivos, asegurando la interoperabilidad y confiabilidad de las comunicaciones.</p>
+            
+            <h3>Funciones Esenciales de los Protocolos</h3>
+            <p>Los protocolos implementan diversas funciones críticas para la transmisión efectiva de datos:</p>
+            
+            <ul>
+                <li><strong>Segmentación y ensamblado:</strong> División de mensajes grandes en unidades manejables</li>
+                <li><strong>Encapsulamiento:</strong> Adición de información de control a los datos</li>
+                <li><strong>Control de flujo:</strong> Regulación del ritmo de transmisión</li>
+                <li><strong>Control de errores:</strong> Detección y corrección de errores de transmisión</li>
+                <li><strong>Direccionamiento:</strong> Identificación de dispositivos de origen y destino</li>
+                <li><strong>Multiplexación:</strong> Compartición del medio por múltiples comunicaciones</li>
+            </ul>
+            
+            <h3>Protocolos Fundamentales</h3>
+            <p>Entre los protocolos más importantes en transmisión de datos se encuentran:</p>
+            
+            <table>
+                <tr>
+                    <th>Protocolo</th>
+                    <th>Capa OSI</th>
+                    <th>Función Principal</th>
+                    <th>Aplicaciones</th>
+                </tr>
+                <tr>
+                    <td>Ethernet (IEEE 802.3)</td>
+                    <td>Enlace de datos</td>
+                    <td>Acceso al medio en redes cableadas</td>
+                    <td>Redes LAN cableadas</td>
+                </tr>
+                <tr>
+                    <td>Wi-Fi (IEEE 802.11)</td>
+                    <td>Enlace de datos</td>
+                    <td>Acceso al medio en redes inalámbricas</td>
+                    <td>Redes WLAN</td>
+                </tr>
+                <tr>
+                    <td>IP (Internet Protocol)</td>
+                    <td>Red</td>
+                    <td>Direccionamiento lógico y enrutamiento</td>
+                    <td>Internet, redes TCP/IP</td>
+                </tr>
+                <tr>
+                    <td>TCP (Transmission Control)</td>
+                    <td>Transporte</td>
+                    <td>Transmisión confiable orientada a conexión</td>
+                    <td>Web, email, transferencia de archivos</td>
+                </tr>
+                <tr>
+                    <td>UDP (User Datagram)</td>
+                    <td>Transporte</td>
+                    <td>Transmisión no confiable sin conexión</td>
+                    <td>Voz IP, video streaming, DNS</td>
+                </tr>
+            </table>
+            
+            <h3>Tendencias Futuras en Transmisión de Datos</h3>
+            <p>El campo de la transmisión de datos continúa evolucionando con nuevas tecnologías y enfoques:</p>
+            
+            <ul>
+                <li><strong>Comunicaciones 5G/6G:</strong> Mayor velocidad, menor latencia y conectividad masiva</li>
+                <li><strong>Fibra óptica de última milla:</strong> Extensión de fibra hasta el usuario final</li>
+                <li><strong>Comunicaciones por luz visible (Li-Fi):</strong> Uso de luz para transmisión de datos</li>
+                <li><strong>Redes definidas por software (SDN):</strong> Mayor flexibilidad y gestión de redes</li>
+                <li><strong>Comunicaciones cuánticas:</strong> Transmisión segura basada en principios cuánticos</li>
+            </ul>
+            
+            <a href="#indice" class="btn-volver-indice">Volver al Índice</a>
+        </section>
+
+        <!-- Conclusiones -->
+        <section id="conclusiones" class="seccion">
+            <h2>6. CONCLUSIONES</h2>
+            <p>Los principios de transmisión de datos constituyen la base tecnológica sobre la que se construyen las comunicaciones modernas. La comprensión de estos principios es esencial para diseñar, implementar y mantener sistemas de comunicación eficientes y confiables.</p>
+            
+            <p>La evolución desde las señales analógicas simples hasta los sofisticados sistemas digitales actuales ha permitido alcanzar velocidades de transmisión impensables hace unas décadas, al mismo tiempo que se ha mejorado significativamente la confiabilidad y seguridad de las comunicaciones.</p>
+            
+            <p>La selección adecuada de medios de transmisión, técnicas de modulación y protocolos de comunicación depende de múltiples factores como la distancia, el ancho de banda requerido, el entorno operativo y las consideraciones de costo. No existe una solución única que sea óptima para todos los escenarios.</p>
+            
+            <p>Mirando hacia el futuro, los principios fundamentales de transmisión de datos seguirán guiando el desarrollo de nuevas tecnologías que permitirán comunicaciones más rápidas, seguras y ubicuas, impulsando la continua transformación digital de la sociedad.</p>
+            
+            <a href="#indice" class="btn-volver-indice">Volver al Índice</a>
+        </section>
+
+        <!-- Referencias -->
+        <section id="referencias" class="seccion">
+            <h2>7. REFERENCIAS BIBLIOGRÁFICAS</h2>
+            <p>1. Forouzan, B. A. (2013). <em>Transmisión de Datos y Redes de Comunicaciones</em>. McGraw-Hill.</p>
+            <p>2. Stallings, W. (2017). <em>Data and Computer Communications</em>. Pearson Education.</p>
+            <p>3. Tanenbaum, A. S. & Wetherall, D. J. (2011). <em>Computer Networks</em>. Prentice Hall.</p>
+            <p>4. Kurose, J. F. & Ross, K. W. (2017). <em>Redes de Computadoras: Un Enfoque Descendente</em>. Pearson.</p>
+            <p>5. Peterson, L. L. & Davie, B. S. (2012). <em>Computer Networks: A Systems Approach</em>. Morgan Kaufmann.</p>
+            <p>6. Comer, D. E. (2015). <em>Computer Networks and Internets</em>. Pearson Education.</p>
+            <p>7. IEEE Standards Association. (2020). <em>IEEE 802.3 Ethernet Working Group</em>.</p>
+            
+            <a href="#indice" class="btn-volver-indice">Volver al Índice</a>
+        </section>
+    </div>
+
+    <script>
+        // Suavizar el desplazamiento al hacer clic en los enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
